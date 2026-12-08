@@ -583,6 +583,8 @@
     .amb3{ display:none; }
     .amb-vig{ display:none; }
   }
+
+  .booking-unavailable{ margin:0; text-align:center; font-family:var(--accent-serif); font-weight:600; font-size:clamp(1.1rem,2.4vw,1.5rem); letter-spacing:.24em; text-transform:uppercase; color:var(--cream); line-height:1.7; }
 </style>
 </head>
 <body>
@@ -602,7 +604,6 @@
   </a>
   <nav class="nav-inline" aria-label="Main">
     <a href="#booking">Book</a>
-    <a href="#plugins">Plugins</a>
     <a href="#studios">Rooms</a>
     <a href="#services">Services</a>
     <a href="#contact">Contact</a>
@@ -618,7 +619,6 @@
 <div class="scrim" id="scrim"></div>
 <nav class="dropdown" id="dropdown">
   <a href="#home">Home</a>
-  <a href="#plugins">Plugin Marketplace</a>
   <a href="#booking">Book a Session</a>
   <a href="#services">Services</a>
   <a href="#studios">Studios</a>
@@ -634,7 +634,6 @@
   <div class="hero-line"></div>
   <div class="hero-ctas">
     <a href="#booking" class="btn btn-gold">Reserve a room</a>
-    <a href="#plugins" class="btn btn-ghost">Plugin Marketplace</a>
   </div>
 </section>
 
@@ -644,7 +643,8 @@
     <span class="eyebrow">Reserve your room</span>
   </div>
 
-  <div class="booking-shell">
+  <p class="booking-unavailable">Booking is temporarily unavailable</p>
+  <div class="booking-shell" hidden>
     <div class="booking-info">
       <h3>New York City</h3>
       <p>Flagship location. Multi-room facility built for tracking, mixing, and mastering, with an in-house engineer roster and lounge space for the full session.</p>
@@ -781,7 +781,7 @@
 </section>
 
 <!-- ============ PLUGIN MARKETPLACE ============ -->
-<section class="page" id="plugins">
+<section id="plugins" hidden>
   <div class="section-head">
     <span class="eyebrow">Plugins</span>
     <div class="plugin-search">
@@ -1543,7 +1543,7 @@
       let wanted = '';
       try { wanted = new URLSearchParams(window.location.search).get('plugin') || ''; } catch(e){}
       wanted = wanted.replace(/[^A-Za-z0-9_-]/g, '');
-      if(wanted && document.querySelector('.plugin-card[data-plugin="' + wanted + '"]')){
+      if(false && wanted && document.querySelector('.plugin-card[data-plugin="' + wanted + '"]')){
         goToSection('plugins');
         openModal(wanted);
       }
