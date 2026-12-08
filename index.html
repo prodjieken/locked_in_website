@@ -605,6 +605,7 @@
   .studio-modal-gallery div:nth-child(2){ grid-column:5/7; grid-row:1/2; }
   .studio-modal-gallery div:nth-child(3){ grid-column:5/7; grid-row:2/3; }
   .studio-modal-gallery div:nth-child(4){ grid-column:1/7; grid-row:3/4; }
+  .fb-logo{ display:block; height:clamp(84px,14svh,120px); width:auto; margin:0 auto; opacity:.92; }
 </style>
 </head>
 <body>
@@ -907,7 +908,7 @@
 <footer class="page" id="contact">
   <div class="section-head"><span class="eyebrow">Contact</span></div>
   <div class="contact-wrap">
-    <div class="fb-word">LOCKED IN</div>
+    <img class="fb-logo" id="fbLogo" alt="Locked In">
     <div class="contact-links">
       <a href="mailto:info@lockedinthestudio.com">info@lockedinthestudio.com</a>
       <a href="tel:+15188948340">+1 (518) 894-8340</a>
@@ -1012,6 +1013,7 @@
   (function(){
     const src = document.querySelector('.hero-mark').getAttribute('src');
     document.getElementById('ambMark').setAttribute('src', src);
+    document.getElementById('fbLogo').setAttribute('src', src);
   })();
 
   // services: hover / tap a service to read about it
