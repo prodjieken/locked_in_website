@@ -436,6 +436,8 @@
     background:transparent !important; border:0 !important;
     padding:60px clamp(24px,6vw,72px); }
   .page.active{ display:flex !important; animation:pageFade .35s ease; }
+  /* nudge non-home pages up toward eye level */
+  .page:not(#home){ padding-bottom:calc(60px + 16svh); }
   #plugins{ padding-bottom:calc(60px + 26svh); }
   #studios, #plugins, #services, #booking, #contact{ min-height:calc(100svh - var(--nav-h)); }
   .section-head{ margin:0 auto 52px; }
