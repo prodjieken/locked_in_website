@@ -393,15 +393,16 @@
   ::selection{ background:var(--gold); color:#060606; }
 
   /* fixed ambient light + logo, always behind the page */
-  #ambient{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:#060606; }
+  #ambient{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
   .amb{ position:absolute; border-radius:50%; will-change:transform,opacity; }
   .amb1{ left:12%; top:-10%; width:640px; height:520px; background:radial-gradient(circle,rgba(196,163,90,.38),transparent 68%); animation:ambA 38s ease-in-out infinite; }
   .amb2{ right:8%; bottom:-20%; width:700px; height:560px; background:radial-gradient(circle,rgba(224,200,120,.22),transparent 68%); animation:ambB 46s ease-in-out infinite; }
   .amb3{ left:38%; top:20%; width:420px; height:420px; background:radial-gradient(circle,rgba(196,163,90,.16),transparent 68%); animation:ambC 60s ease-in-out infinite; }
   .amb-mark{ position:absolute; left:50%; top:50%; height:62%; width:auto; filter:blur(10px); will-change:transform,opacity; animation:ambMark 18s ease-in-out infinite; }
   /* each orb has a twin above the logo that dodges (brightens) only the logo, so all three light it from their own side */
-  .amb-lit-group{ position:absolute; inset:0; isolation:isolate; }
-  .amb.lit{ mix-blend-mode:color-dodge; background:radial-gradient(circle,rgba(255,226,150,.75),transparent 66%); }
+  /* orb twins shown only through the logo's shape, so they brighten the logo and nothing else */
+  .amb-lit-group{ position:absolute; inset:0; filter:blur(10px); opacity:.16; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:auto 62%; mask-size:auto 62%; }
+  .amb.lit{ background:radial-gradient(circle,rgba(255,226,150,1),transparent 66%); }
   .amb-vig{ position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%,transparent 35%,#060606 100%); }
   @keyframes ambA{ 0%,100%{transform:translate(0,0) scale(1);opacity:.55} 25%{transform:translate(45vw,12vh) scale(1.2);opacity:.9} 50%{transform:translate(55vw,55vh) scale(.95);opacity:.6} 75%{transform:translate(10vw,40vh) scale(1.15);opacity:.85} }
   @keyframes ambB{ 0%,100%{transform:translate(0,0) scale(1.1);opacity:.4} 30%{transform:translate(-50vw,-25vh) scale(.9);opacity:.75} 60%{transform:translate(-20vw,-60vh) scale(1.2);opacity:.5} 80%{transform:translate(-60vw,-10vh) scale(1);opacity:.7} }
@@ -578,6 +579,7 @@
     #plugins{ padding-bottom:calc(60px + 20svh); }
     .studio-card .city{ font-size:1.4rem; }
     .amb-mark{ height:52%; }
+    .amb-lit-group{ -webkit-mask-size:auto 52%; mask-size:auto 52%; }
     #studios .section-head{ margin-bottom:40px; }
     .fb-copy{ font-size:.5rem; letter-spacing:.14em; }
   }
@@ -615,8 +617,8 @@
 
 <!-- ============ AMBIENT BACKGROUND (fixed) ============ -->
 <div id="ambient" aria-hidden="true">
-  <div class="amb-lit-group">
-    <img class="amb-mark" id="ambMark" alt="">
+  <img class="amb-mark" id="ambMark" alt="">
+  <div class="amb-lit-group" id="ambLit">
     <div class="amb amb1 lit"></div><div class="amb amb2 lit"></div><div class="amb amb3 lit"></div>
   </div>
   <div class="amb amb1"></div><div class="amb amb2"></div><div class="amb amb3"></div>
@@ -1018,6 +1020,7 @@
   (function(){
     const src = document.querySelector('.hero-mark').getAttribute('src');
     document.getElementById('ambMark').setAttribute('src', src);
+    var lg=document.getElementById('ambLit'); lg.style.webkitMaskImage=lg.style.maskImage='url("'+src+'")';
     document.getElementById('fbLogo').setAttribute('src', src);
   })();
 
